@@ -1,24 +1,78 @@
 <!doctype html>
-<html lang="en">
+<html lang="fa" dir="rtl">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no" />
-  <title>VELL — Virtual Clothing Store</title>
-  <meta name="description" content="VELL virtual clothing boutique with instant outfit try-on, piece-by-piece shopping, wishlist saving, and collapsible drawer." />
-  <meta property="og:title" content="VELL — Virtual Clothing Store" />
-  <meta property="og:description" content="VELL virtual clothing boutique with instant outfit try-on, piece-by-piece shopping, wishlist saving, and collapsible drawer." />
+  <title>وِل — فروشگاه مجازی لباس</title>
+  <meta name="description" content="فروشگاه مجازی لباس وِل با پرو فوری استایل، خرید تکه‌به‌تکه لباس‌ها، سبد خرید و منوی کشویی." />
+  <meta property="og:title" content="وِل — فروشگاه مجازی لباس" />
+  <meta property="og:description" content="فروشگاه مجازی لباس وِل با پرو فوری استایل، خرید تکه‌به‌تکه لباس‌ها، سبد خرید و منوی کشویی." />
   <meta property="og:type" content="website" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500;600&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
   <style>
+    @font-face {
+      font-family: 'YekanBakh';
+      src: url('https://cdn.jsdelivr.net/gh/amirbillionear/amirbillionear@main/YekanBakhFaNum-Thin.woff') format('woff'),
+           url('https://raw.githubusercontent.com/amirbillionear/amirbillionear/main/YekanBakhFaNum-Thin.woff') format('woff');
+      font-weight: 100;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'YekanBakh';
+      src: url('https://cdn.jsdelivr.net/gh/amirbillionear/amirbillionear@main/YekanBakhFaNum-Light.woff') format('woff'),
+           url('https://raw.githubusercontent.com/amirbillionear/amirbillionear/main/YekanBakhFaNum-Light.woff') format('woff');
+      font-weight: 300;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'YekanBakh';
+      src: url('https://cdn.jsdelivr.net/gh/amirbillionear/amirbillionear@main/YekanBakhFaNum-Regular.woff') format('woff'),
+           url('https://raw.githubusercontent.com/amirbillionear/amirbillionear/main/YekanBakhFaNum-Regular.woff') format('woff');
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'YekanBakh';
+      src: url('https://cdn.jsdelivr.net/gh/amirbillionear/amirbillionear@main/YekanBakhFaNum-SemiBold.woff') format('woff'),
+           url('https://raw.githubusercontent.com/amirbillionear/amirbillionear/main/YekanBakhFaNum-SemiBold.woff') format('woff');
+      font-weight: 600;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'YekanBakh';
+      src: url('https://cdn.jsdelivr.net/gh/amirbillionear/amirbillionear@main/YekanBakhFaNum-Bold.woff') format('woff'),
+           url('https://raw.githubusercontent.com/amirbillionear/amirbillionear/main/YekanBakhFaNum-Bold.woff') format('woff');
+      font-weight: 700;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'YekanBakh';
+      src: url('https://cdn.jsdelivr.net/gh/amirbillionear/amirbillionear@main/YekanBakhFaNum-ExtraBold.woff') format('woff'),
+           url('https://raw.githubusercontent.com/amirbillionear/amirbillionear/main/YekanBakhFaNum-ExtraBold.woff') format('woff');
+      font-weight: 800;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'YekanBakh';
+      src: url('https://cdn.jsdelivr.net/gh/amirbillionear/amirbillionear@main/YekanBakhFaNum-Black.woff') format('woff'),
+           url('https://raw.githubusercontent.com/amirbillionear/amirbillionear/main/YekanBakhFaNum-Black.woff') format('woff');
+      font-weight: 900;
+      font-style: normal;
+      font-display: swap;
+    }
+
     :root {
       --glass: rgba(38,36,40,.34);
       --glass-2: rgba(255,255,255,.10);
       --line: rgba(255,255,255,.30);
       --ink: #fff;
-      --ink-2: rgba(255,255,255,.74);
-      --ink-3: rgba(255,255,255,.52);
+      --ink-2: rgba(255,255,255,.76);
+      --ink-3: rgba(255,255,255,.54);
       --glow: 0 0 0 1px rgba(255,255,255,.85), 0 0 18px rgba(255,255,255,.35);
       --ease-out: cubic-bezier(.22, 1, .36, 1);
       --ease-wipe: cubic-bezier(.65, 0, .2, 1);
@@ -37,7 +91,8 @@
       background: #cfd2d4;
       overflow: hidden;
       color: var(--ink);
-      font-family: Figtree, system-ui, sans-serif;
+      font-family: 'YekanBakh', system-ui, sans-serif;
+      letter-spacing: 0;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
       user-select: none;
@@ -48,6 +103,7 @@
       border: 0;
       padding: 0;
       font: inherit;
+      letter-spacing: 0;
       color: inherit;
       cursor: pointer;
       -webkit-tap-highlight-color: transparent;
@@ -117,7 +173,7 @@
 
     #modelWrap {
       position: absolute;
-      left: 360px;
+      left: 310px;
       top: 72px;
       width: 460px;
       height: 696px;
@@ -128,7 +184,7 @@
       pointer-events: none;
     }
     body.drawer-closed #modelWrap {
-      left: 520px;
+      left: 560px;
     }
     #modelWrap.full { transform: none; }
     #modelWrap.mid { transform: translateY(350px) scale(1.5); }
@@ -279,9 +335,9 @@
       opacity: 0;
       pointer-events: none;
       white-space: nowrap;
-      padding: 7px 11px;
+      padding: 6px 11px;
       border-radius: 10px;
-      background: rgba(30,30,34,.58);
+      background: rgba(30,30,34,.62);
       border: 1px solid rgba(255,255,255,.28);
       -webkit-backdrop-filter: blur(14px);
       backdrop-filter: blur(14px);
@@ -291,7 +347,7 @@
     }
     .hs-tip strong {
       color: #fff;
-      font-weight: 500;
+      font-weight: 700;
     }
     .hs:hover .hs-tip {
       opacity: 1;
@@ -305,22 +361,20 @@
       top: 22px;
       display: flex;
       align-items: baseline;
-      gap: 16px;
+      gap: 14px;
       z-index: 15;
     }
 
     #logo h1 {
       margin: 0;
-      font-family: Syne, sans-serif;
-      font-weight: 800;
-      font-size: 44px;
+      font-weight: 900;
+      font-size: 40px;
       line-height: 1;
-      letter-spacing: -.02em;
     }
 
     #logo span {
       font-size: 14px;
-      letter-spacing: .08em;
+      font-weight: 400;
       color: var(--ink-2);
     }
 
@@ -329,6 +383,7 @@
       right: 28px;
       top: 22px;
       display: flex;
+      flex-direction: row-reverse;
       gap: 10px;
       z-index: 25;
     }
@@ -366,7 +421,7 @@
       background: #fff;
       color: #161618;
       font-size: 12px;
-      font-weight: 600;
+      font-weight: 700;
       display: grid;
       place-items: center;
       transform: scale(0);
@@ -452,9 +507,7 @@
     .vh h3 {
       margin: 0;
       font-size: 16px;
-      font-weight: 500;
-      text-transform: uppercase;
-      letter-spacing: .07em;
+      font-weight: 700;
     }
     .vh span {
       font-size: 12px;
@@ -584,7 +637,7 @@
     .card .fav-dot {
       position: absolute;
       top: 5px;
-      right: 5px;
+      left: 5px;
       width: 22px;
       height: 22px;
       border-radius: 50%;
@@ -627,15 +680,13 @@
       align-items: center;
       justify-content: space-between;
       font-size: 13px;
-      text-transform: uppercase;
-      letter-spacing: .05em;
+      font-weight: 600;
     }
     .acc-hd .acc-cnt {
       font-size: 11px;
+      font-weight: 400;
       color: var(--ink-3);
-      text-transform: none;
-      letter-spacing: 0;
-      margin-left: 5px;
+      margin-right: 5px;
     }
     .acc-hd svg {
       width: 15px;
@@ -692,9 +743,10 @@
       color: var(--ink-3);
     }
     .piece-price {
-      font-size: 13px;
+      font-size: 12.5px;
       color: #fff;
-      font-weight: 500;
+      font-weight: 600;
+      white-space: nowrap;
     }
     .piece-add {
       width: 26px;
@@ -734,8 +786,7 @@
       align-items: center;
       justify-content: center;
       font-size: 13.5px;
-      font-weight: 500;
-      letter-spacing: .03em;
+      font-weight: 600;
       transition: background .22s, color .22s, transform .18s var(--ease-out);
     }
     #shopLookBtn:hover {
@@ -751,8 +802,7 @@
       border-radius: 13px;
       border: 1.5px solid #fff;
       font-size: 13.5px;
-      font-weight: 500;
-      letter-spacing: .05em;
+      font-weight: 600;
       box-shadow: 0 0 16px rgba(255,255,255,.28), inset 0 0 12px rgba(255,255,255,.12);
       overflow: hidden;
       transition: background .22s, color .22s, transform .18s var(--ease-out);
@@ -797,11 +847,12 @@
       flex: 1;
       height: 42px;
       border-radius: 13px;
-      font-size: 15px;
+      font-size: 14px;
+      font-weight: 500;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 9px;
+      gap: 8px;
       color: #fff;
       transition: opacity .22s, background .22s, transform .18s var(--ease-out);
     }
@@ -816,8 +867,8 @@
       pointer-events: none;
     }
     .ctrl-btn svg {
-      width: 18px;
-      height: 18px;
+      width: 17px;
+      height: 17px;
     }
 
     /* Popover Drawers: Library & Cart */
@@ -849,7 +900,7 @@
     }
     #libRow::-webkit-scrollbar { display: none; }
     .lib-empty {
-      font-size: 13.5px;
+      font-size: 13px;
       color: var(--ink-3);
     }
     .lib-card {
@@ -906,7 +957,7 @@
     }
     .cart-info strong {
       font-size: 13.5px;
-      font-weight: 500;
+      font-weight: 600;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -945,7 +996,7 @@
     }
     .cart-total b {
       font-size: 18px;
-      font-weight: 600;
+      font-weight: 700;
     }
     #checkoutBtn {
       width: 100%;
@@ -954,8 +1005,7 @@
       background: #fff;
       color: #161618;
       font-size: 14px;
-      font-weight: 600;
-      letter-spacing: .06em;
+      font-weight: 700;
       transition: opacity .2s, transform .18s var(--ease-out);
     }
     #checkoutBtn:hover { opacity: .92; }
@@ -1041,7 +1091,7 @@
         right: -3px;
       }
 
-      /* Model stays in the main viewport frame, shifted toward left corner */
+      /* Model stays in main frame, shifted cleanly to the left corner clear of the drawer */
       #modelViewport {
         position: fixed;
         left: 0;
@@ -1051,22 +1101,23 @@
         overflow: hidden;
       }
       #modelWrap {
-        left: 50%;
-        top: 3%;
+        left: 20vw;
+        top: 2%;
         bottom: 2%;
         height: auto;
-        width: min(76vw, 350px);
+        width: min(80vw, 350px);
         margin-left: 0;
-        transform: translateX(-78%);
+        transform: translateX(-50%);
       }
       body.drawer-closed #modelWrap {
         left: 50%;
+        width: min(92vw, 400px);
         transform: translateX(-50%);
       }
       #modelWrap.full,
       #modelWrap.mid,
       #modelWrap.portrait {
-        transform: translateX(-78%);
+        transform: translateX(-50%);
       }
       body.drawer-closed #modelWrap.full,
       body.drawer-closed #modelWrap.mid,
@@ -1080,8 +1131,8 @@
         transform: translateY(132%) scale(2.3) translate3d(var(--mx),0,0);
       }
       #shadow {
-        width: 190px;
-        margin-left: -95px;
+        width: 170px;
+        margin-left: -85px;
       }
       .hs {
         width: 22px;
@@ -1093,23 +1144,23 @@
         padding: 4px 7px;
       }
 
-      /* Right-side collapsible slide-out drawer fitting cleanly in single frame */
+      /* Right-side collapsible drawer fitting cleanly without covering the model */
       #panel {
         position: fixed;
-        right: 8px;
+        right: 6px;
         top: 58px;
         bottom: calc(64px + env(safe-area-inset-bottom));
-        width: min(59vw, 290px);
+        width: min(54vw, 268px);
         border-radius: 18px;
       }
       body.drawer-closed #panel {
-        transform: translateX(calc(100% + 8px));
+        transform: translateX(calc(100% + 6px));
       }
       #drawerTab {
-        left: -30px;
-        width: 30px;
-        height: 74px;
-        border-radius: 13px 0 0 13px;
+        left: -24px;
+        width: 24px;
+        height: 68px;
+        border-radius: 12px 0 0 12px;
       }
       #drawerTab svg {
         width: 16px;
@@ -1119,18 +1170,11 @@
         padding: 11px 10px 10px;
         border-radius: 18px;
       }
-      .vh {
-        margin-bottom: 7px;
-      }
-      .vh h3 {
-        font-size: 13px;
-        letter-spacing: .06em;
-      }
+      .vh { margin-bottom: 7px; }
+      .vh h3 { font-size: 13px; }
       .vh span { font-size: 10.5px; }
 
-      #cats {
-        gap: 3px;
-      }
+      #cats { gap: 3px; }
       .cat { gap: 3px; }
       .cat-tile {
         width: 28px;
@@ -1141,10 +1185,7 @@
         width: 15px;
         height: 15px;
       }
-      .cat span {
-        font-size: 8.5px;
-        letter-spacing: -.01em;
-      }
+      .cat span { font-size: 8.5px; }
 
       #grid {
         gap: 5px;
@@ -1162,7 +1203,7 @@
         width: 17px;
         height: 17px;
         top: 3px;
-        right: 3px;
+        left: 3px;
       }
       .card .fav-dot svg {
         width: 10px;
@@ -1205,7 +1246,6 @@
         height: 36px;
         border-radius: 10px;
         font-size: 11px;
-        letter-spacing: .02em;
       }
       #shopLookBtn { flex: 1.45; }
 
@@ -1272,32 +1312,32 @@
 
     <!-- Top Bar -->
     <div id="logo">
-      <h1>VELL</h1>
-      <span>SHOP THE LOOK</span>
+      <h1>وِل</h1>
+      <span>فروشگاه استایل</span>
     </div>
 
     <div id="topIcons">
-      <button class="icon-btn glass" id="cartBtn" aria-label="Shopping Bag">
+      <button class="icon-btn glass" id="cartBtn" aria-label="سبد خرید">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
           <circle cx="9" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/>
           <path d="M3 4h2l2.4 10.6a1.5 1.5 0 0 0 1.46 1.17h8.7a1.5 1.5 0 0 0 1.46-1.15L20.5 8H6"/>
         </svg>
         <span class="badge" id="cartBadge">0</span>
       </button>
-      <button class="icon-btn glass" id="heartBtn" aria-label="Favourite">
+      <button class="icon-btn glass" id="heartBtn" aria-label="علاقه‌مندی">
         <svg id="heartSvg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
           <path d="M12 20.3s-7.5-4.7-9.2-9.2C1.6 7.9 3.7 4.5 7.2 4.5c2 0 3.7 1.1 4.8 2.6 1.1-1.5 2.8-2.6 4.8-2.6 3.5 0 5.6 3.4 4.4 6.6-1.7 4.5-9.2 9.2-9.2 9.2Z"/>
         </svg>
         <span class="badge" id="favBadge">0</span>
       </button>
-      <button class="icon-btn glass" id="bagBtn" aria-label="Saved Looks">
+      <button class="icon-btn glass" id="bagBtn" aria-label="ذخیره‌شده‌ها">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
           <path d="M6 8h12l1 12H5L6 8Z"/>
           <path d="M9 8V6a3 3 0 0 1 6 0v2"/>
         </svg>
         <span class="badge" id="libBadge">0</span>
       </button>
-      <button class="icon-btn glass pill-on" id="menuToggleBtn" aria-label="Toggle Looks Drawer">
+      <button class="icon-btn glass pill-on" id="menuToggleBtn" aria-label="باز و بسته کردن منو">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
           <rect x="3" y="4" width="18" height="16" rx="3"/><path d="M15 4v16"/>
         </svg>
@@ -1307,51 +1347,51 @@
     <!-- Shopping Bag Drawer -->
     <div id="cartDrawer" class="glass drawer closed">
       <div class="vh" style="margin-bottom:10px">
-        <h3>SHOPPING BAG</h3>
-        <span id="cartCount">0 items</span>
+        <h3>سبد خرید</h3>
+        <span id="cartCount">۰ کالا</span>
       </div>
       <div id="cartItems">
-        <span class="lib-empty">Your bag is empty. Tap + on any piece to add it.</span>
+        <span class="lib-empty">سبد خرید خالی است. روی + هر آیتم بزنید.</span>
       </div>
       <div class="cart-foot">
         <div class="cart-total">
-          <span>Subtotal</span>
-          <b id="cartTotal">$0</b>
+          <span>جمع کل</span>
+          <b id="cartTotal">۰ دلار</b>
         </div>
-        <button id="checkoutBtn" disabled>CHECKOUT</button>
+        <button id="checkoutBtn" disabled>تکمیل خرید</button>
       </div>
     </div>
 
     <!-- Saved Looks Drawer -->
     <div id="lib" class="glass drawer closed">
       <div class="vh" style="margin-bottom:10px">
-        <h3>SAVED LOOKS</h3>
-        <span id="libCount">0 saved</span>
+        <h3>استایل‌های ذخیره‌شده</h3>
+        <span id="libCount">۰ ذخیره</span>
       </div>
       <div id="libRow">
-        <span class="lib-empty">Save a look to start your wishlist.</span>
+        <span class="lib-empty">یک استایل را ذخیره کنید تا اینجا نمایش داده شود.</span>
       </div>
     </div>
 
     <!-- Right Collapsible Store Drawer -->
     <div id="panel" class="glass">
-      <button id="drawerTab" aria-label="Toggle drawer">
+      <button id="drawerTab" aria-label="باز و بسته کردن منو">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <path d="m9 18 6-6-6-6"/>
         </svg>
       </button>
       <div id="panelInner">
         <div class="vh">
-          <h3>COLLECTION</h3>
-          <span id="lookCount">8 looks</span>
+          <h3>کالکشن لباس</h3>
+          <span id="lookCount">۸ استایل</span>
         </div>
         <div id="cats"></div>
         <div id="grid"></div>
         <div id="acc"></div>
         <div class="panel-actions">
-          <button id="shopLookBtn">Add look · $450</button>
+          <button id="shopLookBtn">خرید استایل · ۴۵۰ دلار</button>
           <button id="saveBtn">
-            <span>SAVE LOOK</span>
+            <span>ذخیره استایل</span>
             <span id="saveShine"></span>
           </button>
         </div>
@@ -1362,26 +1402,26 @@
     <div id="ctrl" class="glass">
       <button class="ctrl-btn" id="undoBtn" disabled>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>
-        <span>Undo</span>
+        <span>قبلی</span>
       </button>
       <button class="ctrl-btn" id="redoBtn" disabled>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m15 14 5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/></svg>
-        <span>Redo</span>
+        <span>بعدی</span>
       </button>
       <button class="ctrl-btn pill-on" id="poseBtn">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2"/><path d="M12 8v6m-4-4 4 1.5L16 10m-4 4-3 6m3-6 3 6"/></svg>
-        <span id="poseLbl">Full</span>
+        <span id="poseLbl">کامل</span>
       </button>
       <button class="ctrl-btn" id="resetBtn">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
-        <span>Reset</span>
+        <span>ریست</span>
       </button>
     </div>
 
     <!-- Toast -->
     <div id="toast" class="glass">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
-      <span id="toastMsg">Saved</span>
+      <span id="toastMsg">ذخیره شد</span>
     </div>
   </div>
 
@@ -1392,113 +1432,115 @@
 
       const BG_FILE = 'hf_20261112_034551_6394b127-5366-40a8-9c82-3c416f1161f1.png';
 
+      const faDigits = (n) => String(n).replace(/\d/g, (d) => '۰۱۲۳۴۵۶۷۸۹'[d]);
+
       const LOOKS = [
         {
-          name: 'Denim Maxi', cat: 'everyday',
+          name: 'دامن جین ماکسی', cat: 'everyday',
           file: 'hf_20261112_034542_a6430ecf-9862-412c-8ef6-5745115bd78c.png',
           pieces: {
-            tops: [{ name: 'Ribbed crop tank', color: 'Charcoal', price: 38 }],
-            bottoms: [{ name: 'Washed denim maxi skirt', color: 'Light wash', price: 96 }],
+            tops: [{ name: 'تاپ کراپ کبریتی', color: 'ذغالی', price: 38 }],
+            bottoms: [{ name: 'دامن جین بلند سنگ‌شور', color: 'آبی روشن', price: 96 }],
             full: [],
-            shoes: [{ name: 'Knee-high leather boots', color: 'Black', price: 210 }],
-            acc: [{ name: 'Leather belt', color: 'Black', price: 42 }, { name: 'Gold hoops', color: '14k', price: 64 }]
+            shoes: [{ name: 'بوت چرم تا زانو', color: 'مشکی', price: 210 }],
+            acc: [{ name: 'کمربند چرم', color: 'مشکی', price: 42 }, { name: 'گوشواره حلقه‌ای طلا', color: 'عیار ۱۴', price: 64 }]
           }
         },
         {
-          name: 'Cloud Set', cat: 'everyday',
+          name: 'ست ابری', cat: 'everyday',
           file: 'hf_20261112_034738_73282737-acc8-41e9-a822-96c663e27b6c.png',
           pieces: {
-            tops: [{ name: 'Half-zip sweatshirt', color: 'Oat', price: 74 }],
-            bottoms: [{ name: 'Wide sweatpants', color: 'Oat', price: 68 }],
+            tops: [{ name: 'سویشرت نیم‌زیپ', color: 'کرم جو', price: 74 }],
+            bottoms: [{ name: 'شلوار راحتی گشاد', color: 'کرم جو', price: 68 }],
             full: [],
-            shoes: [{ name: 'Chunky sneakers', color: 'White', price: 120 }],
-            acc: [{ name: 'Gold hoops', color: '14k', price: 64 }]
+            shoes: [{ name: 'کتانی چانکی', color: 'سفید', price: 120 }],
+            acc: [{ name: 'گوشواره حلقه‌ای طلا', color: 'عیار ۱۴', price: 64 }]
           }
         },
         {
-          name: 'Library Knit', cat: 'everyday',
+          name: 'بافت کلاسیک', cat: 'everyday',
           file: 'hf_20261112_034742_9a8a92fd-79ae-4163-9ffa-14ae2a68717f.png',
           pieces: {
-            tops: [{ name: 'Cable-knit cardigan', color: 'Cream', price: 112 }, { name: 'Cotton tee', color: 'White', price: 24 }],
-            bottoms: [{ name: 'Pleated wide trousers', color: 'Heather grey', price: 98 }],
+            tops: [{ name: 'ژاکت بافت پیچ', color: 'کرم', price: 112 }, { name: 'تیشرت نخی', color: 'سفید', price: 24 }],
+            bottoms: [{ name: 'شلوار پارچه‌ای پیلی‌دار', color: 'طوسی', price: 98 }],
             full: [],
-            shoes: [{ name: 'Penny loafers', color: 'Brown', price: 150 }],
+            shoes: [{ name: 'کفش لوفر چرم', color: 'قهوه‌ای', price: 150 }],
             acc: []
           }
         },
         {
-          name: 'Lilac Run', cat: 'athletic',
+          name: 'ست ورزشی یاسی', cat: 'athletic',
           file: 'hf_20261112_034735_4e352e03-ad2b-44d1-9fcf-4b5b9454dc55.png',
           pieces: {
-            tops: [{ name: 'Zip training jacket', color: 'Lilac', price: 88 }, { name: 'Sports crop top', color: 'Lilac', price: 44 }],
-            bottoms: [{ name: 'High-rise leggings', color: 'Lilac', price: 72 }],
+            tops: [{ name: 'کاپشن ورزشی زیپ‌دار', color: 'یاسی', price: 88 }, { name: 'کراپ‌تاپ ورزشی', color: 'یاسی', price: 44 }],
+            bottoms: [{ name: 'لگ فاق‌بلند', color: 'یاسی', price: 72 }],
             full: [],
-            shoes: [{ name: 'Running sneakers', color: 'White', price: 140 }],
+            shoes: [{ name: 'کتانی رانینگ', color: 'سفید', price: 140 }],
             acc: []
           }
         },
         {
-          name: 'Satin Night', cat: 'sleep',
+          name: 'ست ساتن شب', cat: 'sleep',
           file: 'hf_20261112_034738_aeb8ea57-6399-4f3c-b54a-4a57d0bd971e.png',
           pieces: {
-            tops: [{ name: 'Satin pyjama shirt', color: 'Powder blue', price: 66 }],
-            bottoms: [{ name: 'Satin pyjama trousers', color: 'Powder blue', price: 58 }],
+            tops: [{ name: 'پیراهن خواب ساتن', color: 'آبی پودری', price: 66 }],
+            bottoms: [{ name: 'شلوار خواب ساتن', color: 'آبی پودری', price: 58 }],
             full: [],
-            shoes: [{ name: 'Fluffy slippers', color: 'Ivory', price: 34 }],
+            shoes: [{ name: 'دمپایی پشمی', color: 'عاجی', price: 34 }],
             acc: []
           }
         },
         {
-          name: 'Night Suit', cat: 'formal',
+          name: 'کت و شلوار شب', cat: 'formal',
           file: 'hf_20261112_034736_aace5c5f-8c14-4b00-83ba-744dbad2e337.png',
           pieces: {
-            tops: [{ name: 'Oversized blazer', color: 'Black', price: 240 }, { name: 'Silk camisole', color: 'Ivory', price: 82 }],
-            bottoms: [{ name: 'Straight suit trousers', color: 'Black', price: 160 }],
+            tops: [{ name: 'کت بلیزر اورسایز', color: 'مشکی', price: 240 }, { name: 'تاپ ابریشمی', color: 'عاجی', price: 82 }],
+            bottoms: [{ name: 'شلوار راسته رسمی', color: 'مشکی', price: 160 }],
             full: [],
-            shoes: [{ name: 'Pointed heels', color: 'Black', price: 190 }],
+            shoes: [{ name: 'کفش پاشنه‌بلند نوک‌تیز', color: 'مشکی', price: 190 }],
             acc: []
           }
         },
         {
-          name: 'Sage Slip', cat: 'party',
+          name: 'پیراهن ساتن', cat: 'party',
           file: 'hf_20261112_034735_3d9fb69e-b4e0-49f7-a2d4-e592bd616c27.png',
           pieces: {
             tops: [],
             bottoms: [],
-            full: [{ name: 'Satin slip midi dress', color: 'Sage', price: 180 }],
-            shoes: [{ name: 'Strappy sandals', color: 'Silver', price: 130 }],
-            acc: [{ name: 'Fine chain necklace', color: 'Silver', price: 56 }]
+            full: [{ name: 'پیراهن میدی ساتن', color: 'سبز مریم‌گلی', price: 180 }],
+            shoes: [{ name: 'صندل بنددار', color: 'نقره‌ای', price: 130 }],
+            acc: [{ name: 'گردنبند زنجیری ظریف', color: 'نقره‌ای', price: 56 }]
           }
         },
         {
-          name: 'Bomber Cargo', cat: 'street',
+          name: 'بامبر و کارگو', cat: 'street',
           file: 'hf_20261112_034740_3e3c5ad7-689b-46a2-8e09-c7d36a569b9c.png',
           pieces: {
-            tops: [{ name: 'Leather bomber', color: 'Black', price: 260 }, { name: 'Crop tee', color: 'White', price: 22 }],
-            bottoms: [{ name: 'Parachute cargo pants', color: 'Khaki', price: 94 }],
+            tops: [{ name: 'کاپشن بامبر چرم', color: 'مشکی', price: 260 }, { name: 'تیشرت کراپ', color: 'سفید', price: 22 }],
+            bottoms: [{ name: 'شلوار کارگو پاراشوت', color: 'خاکی', price: 94 }],
             full: [],
-            shoes: [{ name: 'Platform sneakers', color: 'Black', price: 150 }],
+            shoes: [{ name: 'کتانی لژدار', color: 'مشکی', price: 150 }],
             acc: []
           }
         }
       ];
 
       const CATEGORIES = [
-        { id: 'all', label: 'All', icon: '<rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/>' },
-        { id: 'everyday', label: 'Everyday', icon: '<path d="M7.5 4.5 4 7l2 3 2.2-1.2V19.5h7.6V8.8L18 10l2-3-3.5-2.5a3 3 0 0 1-9 0Z"/>' },
-        { id: 'athletic', label: 'Athletic', icon: '<path d="m13 4-2 5 3 2-2 6"/><circle cx="13.5" cy="4" r="1.2" fill="currentColor"/><path d="m7 12 3-2m4 4 4 1"/>' },
-        { id: 'sleep', label: 'Sleep', icon: '<path d="M19 14.5A7.5 7.5 0 0 1 9.5 5a7 7 0 1 0 9.5 9.5Z"/>' },
-        { id: 'formal', label: 'Formal', icon: '<path d="M7 4h10l2 5-3 1v10H8V10L5 9l2-5Z"/><path d="M10 4l2 5 2-5"/>' },
-        { id: 'party', label: 'Party', icon: '<path d="m8 4 4 3 4-3-1.5 5.5 2.5 9.5H7l2.5-9.5L8 4Z"/>' },
-        { id: 'street', label: 'Street', icon: '<path d="M8 7a4 4 0 0 1 8 0l3 3.5-1.5 9.5h-11L5 10.5 8 7Z"/><path d="M9.5 7c.8 1.4 4.2 1.4 5 0"/>' }
+        { id: 'all', label: 'همه', icon: '<rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/>' },
+        { id: 'everyday', label: 'روزمره', icon: '<path d="M7.5 4.5 4 7l2 3 2.2-1.2V19.5h7.6V8.8L18 10l2-3-3.5-2.5a3 3 0 0 1-9 0Z"/>' },
+        { id: 'athletic', label: 'ورزشی', icon: '<path d="m13 4-2 5 3 2-2 6"/><circle cx="13.5" cy="4" r="1.2" fill="currentColor"/><path d="m7 12 3-2m4 4 4 1"/>' },
+        { id: 'sleep', label: 'راحتی', icon: '<path d="M19 14.5A7.5 7.5 0 0 1 9.5 5a7 7 0 1 0 9.5 9.5Z"/>' },
+        { id: 'formal', label: 'رسمی', icon: '<path d="M7 4h10l2 5-3 1v10H8V10L5 9l2-5Z"/><path d="M10 4l2 5 2-5"/>' },
+        { id: 'party', label: 'مجلسی', icon: '<path d="m8 4 4 3 4-3-1.5 5.5 2.5 9.5H7l2.5-9.5L8 4Z"/>' },
+        { id: 'street', label: 'استریت', icon: '<path d="M8 7a4 4 0 0 1 8 0l3 3.5-1.5 9.5h-11L5 10.5 8 7Z"/><path d="M9.5 7c.8 1.4 4.2 1.4 5 0"/>' }
       ];
 
       const ACC_GROUPS = [
-        { key: 'tops', title: 'TOPS', x: '60%', y: '24%' },
-        { key: 'bottoms', title: 'BOTTOMS', x: '38%', y: '47%' },
-        { key: 'full', title: 'FULL BODY', x: '60%', y: '38%' },
-        { key: 'shoes', title: 'SHOES', x: '40%', y: '95%' },
-        { key: 'acc', title: 'ACCESSORIES', x: '56%', y: '14%' }
+        { key: 'tops', title: 'بالاتنه', x: '60%', y: '24%' },
+        { key: 'bottoms', title: 'پایین‌تنه', x: '38%', y: '47%' },
+        { key: 'full', title: 'سرهمی و پیراهن', x: '60%', y: '38%' },
+        { key: 'shoes', title: 'کفش', x: '40%', y: '95%' },
+        { key: 'acc', title: 'اکسسوری', x: '56%', y: '14%' }
       ];
 
       const IMGS = LOOKS.map((l) => {
@@ -1557,7 +1599,6 @@
       window.addEventListener('resize', updateScale, { passive: true });
       updateScale();
 
-      // Drawer Toggle
       function setDrawer(open) {
         drawerOpen = open;
         document.body.classList.toggle('drawer-closed', !open);
@@ -1567,7 +1608,6 @@
       $('drawerTab').addEventListener('click', () => setDrawer(!drawerOpen));
       menuToggleBtn.addEventListener('click', () => setDrawer(!drawerOpen));
 
-      // RAF-throttled parallax
       let px = 0, py = 0, rafParallax = 0;
       window.addEventListener('pointermove', (e) => {
         px = e.clientX / window.innerWidth - 0.5;
@@ -1593,8 +1633,9 @@
       }
 
       function setBadge(el, count) {
-        const prev = Number(el.textContent);
-        el.textContent = count;
+        const prev = Number(el.dataset.count || 0);
+        el.dataset.count = count;
+        el.textContent = faDigits(count);
         el.classList.toggle('show', count > 0);
         if (count > 0 && prev !== count) {
           el.classList.remove('bump');
@@ -1661,7 +1702,9 @@
         const pieces = getLookPieces(S.look);
         const total = pieces.reduce((sum, p) => sum + p.price, 0);
         const allIn = pieces.length > 0 && pieces.every((p) => cart.has(p.id));
-        shopLookBtn.textContent = allIn ? `In bag · $${total}` : `Add look · $${total}`;
+        shopLookBtn.textContent = allIn
+          ? `در سبد · ${faDigits(total)} دلار`
+          : `خرید استایل · ${faDigits(total)} دلار`;
       }
 
       function updateLookUI(i) {
@@ -1682,7 +1725,7 @@
       function setFraming(f) {
         S.framing = f;
         modelWrap.className = f;
-        $('poseLbl').textContent = f === 'full' ? 'Full' : f === 'mid' ? 'Mid' : 'Portrait';
+        $('poseLbl').textContent = f === 'full' ? 'کامل' : f === 'mid' ? 'نیم‌تنه' : 'چهره';
       }
 
       function updateHistButtons() {
@@ -1737,7 +1780,7 @@
           btn.style.left = g.x;
           btn.style.top = g.y;
           btn.setAttribute('aria-label', p.name);
-          btn.innerHTML = `<span class="hs-tip"><strong>${p.name}</strong> · ${p.color} · $${p.price}</span>`;
+          btn.innerHTML = `<span class="hs-tip"><strong>${p.name}</strong> · ${p.color} · ${faDigits(p.price)} دلار</span>`;
           btn.addEventListener('click', () => {
             openAcc = g.key;
             renderAccordion();
@@ -1803,7 +1846,7 @@
         const matching = cards.filter((c) => catId === 'all' || c.dataset.cat === catId);
         const nonMatching = cards.filter((c) => catId !== 'all' && c.dataset.cat !== catId);
 
-        lookCountEl.textContent = `${matching.length} ${matching.length === 1 ? 'look' : 'looks'}`;
+        lookCountEl.textContent = `${faDigits(matching.length)} استایل`;
 
         nonMatching.forEach((c) => {
           c.classList.remove('enter');
@@ -1836,13 +1879,13 @@
       // Cart & Accordion
       function renderCart() {
         setBadge($('cartBadge'), cart.size);
-        cartCountEl.textContent = `${cart.size} ${cart.size === 1 ? 'item' : 'items'}`;
+        cartCountEl.textContent = `${faDigits(cart.size)} کالا`;
         cartItemsEl.innerHTML = '';
         let total = 0;
 
         if (!cart.size) {
-          cartItemsEl.innerHTML = '<span class="lib-empty">Your bag is empty. Tap + on any piece to add it.</span>';
-          cartTotalEl.textContent = '$0';
+          cartItemsEl.innerHTML = '<span class="lib-empty">سبد خرید خالی است. روی + هر آیتم بزنید.</span>';
+          cartTotalEl.textContent = '۰ دلار';
           checkoutBtn.disabled = true;
           return;
         }
@@ -1856,20 +1899,20 @@
               <strong>${item.name}</strong>
               <span>${item.lookName} · ${item.color}</span>
             </div>
-            <span class="piece-price">$${item.price}</span>
-            <button class="cart-rm" aria-label="Remove item">&times;</button>
+            <span class="piece-price">${faDigits(item.price)} دلار</span>
+            <button class="cart-rm" aria-label="حذف کالا">&times;</button>
           `;
           row.querySelector('.cart-rm').addEventListener('click', () => {
             cart.delete(id);
             renderCart();
             renderAccordion();
             updateShopLookBtn();
-            toast('Removed from bag');
+            toast('از سبد خرید حذف شد');
           });
           cartItemsEl.appendChild(row);
         });
 
-        cartTotalEl.textContent = `$${total}`;
+        cartTotalEl.textContent = `${faDigits(total)} دلار`;
         checkoutBtn.disabled = false;
       }
 
@@ -1885,7 +1928,7 @@
           const hd = document.createElement('button');
           hd.className = 'acc-hd';
           hd.innerHTML = `
-            <span>${g.title}${items.length ? `<span class="acc-cnt">· ${items.length}</span>` : ''}</span>
+            <span>${g.title}${items.length ? `<span class="acc-cnt">· ${faDigits(items.length)}</span>` : ''}</span>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
           `;
           hd.addEventListener('click', () => {
@@ -1903,7 +1946,7 @@
           if (!items.length) {
             const empty = document.createElement('div');
             empty.className = 'acc-empty';
-            empty.textContent = 'Nothing in this look';
+            empty.textContent = 'آیتمی در این بخش نیست';
             list.appendChild(empty);
           } else {
             items.forEach((p, idx) => {
@@ -1916,16 +1959,16 @@
                   <span>${p.name}</span>
                   <span>${p.color}</span>
                 </div>
-                <span class="piece-price">$${p.price}</span>
-                <button class="piece-add${inCart ? ' in' : ''}" aria-label="Toggle bag">${inCart ? '✓' : '+'}</button>
+                <span class="piece-price">${faDigits(p.price)} دلار</span>
+                <button class="piece-add${inCart ? ' in' : ''}" aria-label="افزودن به سبد">${inCart ? '✓' : '+'}</button>
               `;
               pEl.querySelector('.piece-add').addEventListener('click', () => {
                 if (cart.has(id)) {
                   cart.delete(id);
-                  toast('Removed from bag');
+                  toast('از سبد خرید حذف شد');
                 } else {
                   cart.set(id, { ...p, lookName: look.name });
-                  toast('Added to bag');
+                  toast('به سبد خرید اضافه شد');
                 }
                 renderCart();
                 renderAccordion();
@@ -1955,7 +1998,7 @@
         renderCart();
         renderAccordion();
         updateShopLookBtn();
-        toast(added > 0 ? `Added ${added} pieces to bag` : 'Look already in bag');
+        toast(added > 0 ? `${faDigits(added)} آیتم به سبد اضافه شد` : 'این استایل در سبد خرید است');
       });
 
       checkoutBtn.addEventListener('click', () => {
@@ -1965,7 +2008,7 @@
         renderAccordion();
         updateShopLookBtn();
         cartDrawer.classList.add('closed');
-        toast(`Order confirmed · ${total}`);
+        toast(`سفارش ثبت شد · ${total}`);
       });
 
       // Favourites
@@ -2000,11 +2043,11 @@
       });
 
       function renderLibrary(popLast) {
-        libCount.textContent = `${savedLooks.length} saved`;
+        libCount.textContent = `${faDigits(savedLooks.length)} ذخیره`;
         setBadge($('libBadge'), savedLooks.length);
         libRow.innerHTML = '';
         if (!savedLooks.length) {
-          libRow.innerHTML = '<span class="lib-empty">Save a look to start your wishlist.</span>';
+          libRow.innerHTML = '<span class="lib-empty">یک استایل را ذخیره کنید تا اینجا نمایش داده شود.</span>';
           return;
         }
         savedLooks.forEach((lookIdx, idx) => {
@@ -2018,7 +2061,7 @@
               showLook(lookIdx);
               commit();
             }
-            toast(`Loaded ${LOOKS[lookIdx].name}`);
+            toast(`استایل ${LOOKS[lookIdx].name} انتخاب شد`);
           });
           libRow.appendChild(btn);
         });
@@ -2046,7 +2089,7 @@
           flyer.style.height = mr.height + 'px';
           document.body.appendChild(flyer);
         } else {
-          const startLeft = (drawerOpen ? 360 : 520) - 115;
+          const startLeft = (drawerOpen ? 310 : 560) - 115;
           flyer.style.left = startLeft + 'px';
           flyer.style.top = '72px';
           flyer.style.width = '230px';
@@ -2063,7 +2106,7 @@
               flyer.style.left = br.left + 'px';
               flyer.style.top = br.top + 'px';
             } else {
-              flyer.style.left = (1600 - 28 - 48 * 2 - 10) + 'px';
+              flyer.style.left = (1600 - 28 - 48 * 3 - 20) + 'px';
               flyer.style.top = '22px';
             }
             flyer.style.width = '40px';
@@ -2075,7 +2118,7 @@
           flyer.remove();
           savedLooks.push(savedLook);
           renderLibrary(true);
-          toast('Saved to wishlist');
+          toast('در لیست علاقه‌مندی ذخیره شد');
         }, 620);
       });
 
@@ -2094,7 +2137,7 @@
         setFraming('full');
         showLook(0);
         commit();
-        toast('Reset to default');
+        toast('به حالت اولیه برگشت');
       });
 
       // Global click to close popovers
