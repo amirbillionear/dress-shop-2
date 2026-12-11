@@ -1,0 +1,6 @@
+{
+  "name": "VELL — Create a Character",
+  "description": "An interactive virtual-character styling studio in cool daylight with frosted glass controls, outfit wipe transitions, color grading filters, and character customization.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
