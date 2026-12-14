@@ -7,7 +7,14 @@
   <meta name="description" content="فروشگاه مجازی لباس وِل با پرو فوری استایل، خرید تکه‌به‌تکه لباس‌ها، سبد خرید و منوی کشویی." />
   <meta property="og:title" content="وِل — فروشگاه مجازی لباس" />
   <meta property="og:description" content="فروشگاه مجازی لباس وِل با پرو فوری استایل، خرید تکه‌به‌تکه لباس‌ها، سبد خرید و منوی کشویی." />
-  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://images.higgs.ai" crossorigin />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="dns-prefetch" href="https://d8j0ntlcm91z4.cloudfront.net" />
+  <link rel="preload" as="image" href="https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261112_034551_6394b127-5366-40a8-9c82-3c416f1161f1.png&w=2400&q=85" fetchpriority="high" />
+  <link rel="preload" as="image" href="https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261112_034542_a6430ecf-9862-412c-8ef6-5745115bd78c.png&w=1000&q=85" fetchpriority="high" />
+  <link rel="preload" as="font" type="font/woff" href="https://cdn.jsdelivr.net/gh/amirbillionear/amirbillionear@main/YekanBakhFaNum-Regular.woff" crossorigin />
+  <link rel="preload" as="font" type="font/woff" href="https://cdn.jsdelivr.net/gh/amirbillionear/amirbillionear@main/YekanBakhFaNum-Bold.woff" crossorigin />
   <style>
     @font-face {
       font-family: 'YekanBakh';
@@ -75,11 +82,8 @@
       --ink-3: rgba(255,255,255,.54);
       --glow: 0 0 0 1px rgba(255,255,255,.85), 0 0 18px rgba(255,255,255,.35);
       --ease-out: cubic-bezier(.22, 1, .36, 1);
-      --ease-wipe: cubic-bezier(.65, 0, .2, 1);
+      --ease-wipe: cubic-bezier(.55, 0, .15, 1);
       --s: 1;
-      --bx: 0px;
-      --by: 0px;
-      --mx: 0px;
     }
 
     *, *::before, *::after { box-sizing: border-box; }
@@ -137,8 +141,8 @@
       background-position: center;
       background-size: cover;
       background-repeat: no-repeat;
-      transform: translate3d(var(--bx), var(--by), 0) scale(1.04);
-      transition: transform .45s var(--ease-out);
+      transform: translate3d(var(--bx, 0px), var(--by, 0px), 0) scale(1.04);
+      transition: transform .35s var(--ease-out);
       will-change: transform;
     }
 
@@ -169,6 +173,7 @@
       inset: 0;
       pointer-events: none;
       z-index: 2;
+      contain: layout style;
     }
 
     #modelWrap {
@@ -179,7 +184,7 @@
       height: 696px;
       margin-left: -230px;
       transform-origin: 50% 100%;
-      transition: transform .65s var(--ease-out), left .65s var(--ease-out);
+      transition: transform .42s var(--ease-out), left .42s var(--ease-out);
       will-change: transform, left;
       pointer-events: none;
     }
@@ -206,8 +211,8 @@
       position: absolute;
       inset: 0;
       transform-origin: 50% 100%;
-      transform: translate3d(var(--mx),0,0);
-      transition: transform .45s var(--ease-out);
+      transform: translate3d(var(--mx, 0px),0,0);
+      transition: transform .35s var(--ease-out);
       will-change: transform;
     }
 
@@ -215,7 +220,7 @@
       position: absolute;
       inset: 0;
       transform-origin: 50% 100%;
-      animation: breath 5s ease-in-out infinite;
+      animation: breath 4.8s ease-in-out infinite;
     }
 
     @keyframes breath {
@@ -226,6 +231,7 @@
     #figs {
       position: absolute;
       inset: 0;
+      contain: layout paint;
     }
 
     .fig {
@@ -239,12 +245,32 @@
     .fig.in {
       clip-path: inset(0 0 100% 0);
       will-change: clip-path;
-      animation: wipe .72s var(--ease-wipe) forwards;
+      animation: wipe .44s var(--ease-wipe) forwards;
+    }
+
+    .fig.out {
+      clip-path: inset(0 0 0 0);
+      will-change: clip-path;
+      animation: wipeOut .44s var(--ease-wipe) forwards;
     }
 
     @keyframes wipe {
       0% { clip-path: inset(0 0 100% 0); }
       100% { clip-path: inset(0 0 0 0); }
+    }
+
+    @keyframes wipeOut {
+      0% { clip-path: inset(0 0 0 0); }
+      100% { clip-path: inset(100% 0 0 0); }
+    }
+
+    #scanTrack {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      z-index: 4;
+      will-change: transform, opacity;
     }
 
     #scan {
@@ -253,22 +279,19 @@
       right: -10%;
       top: 0;
       height: 2px;
-      opacity: 0;
-      pointer-events: none;
+      margin-top: -1px;
       background: linear-gradient(90deg, transparent, #fff 25%, #fff 75%, transparent);
-      box-shadow: 0 0 22px 6px rgba(255,255,255,.55), 0 0 60px 18px rgba(214,226,255,.35);
-      will-change: top, opacity;
-      z-index: 4;
+      box-shadow: 0 0 22px 6px rgba(255,255,255,.62), 0 0 56px 16px rgba(214,226,255,.38);
     }
 
-    #scan.go {
-      animation: scan .72s var(--ease-wipe) forwards;
+    #scanTrack.go {
+      animation: scanMove .44s var(--ease-wipe) forwards;
     }
 
-    @keyframes scan {
-      0% { top: 0; opacity: 1; }
+    @keyframes scanMove {
+      0% { transform: translate3d(0, 0%, 0); opacity: 1; }
       88% { opacity: 1; }
-      100% { top: 100%; opacity: 0; }
+      100% { transform: translate3d(0, 100%, 0); opacity: 0; }
     }
 
     /* Hotspots */
@@ -445,7 +468,7 @@
       width: 500px;
       z-index: 16;
       overflow: visible;
-      transition: transform .52s var(--ease-out);
+      transition: transform .36s var(--ease-out);
       will-change: transform;
     }
     body.drawer-closed #panel {
@@ -472,7 +495,7 @@
       justify-content: center;
       gap: 4px;
       color: #fff;
-      transition: background .2s, box-shadow .2s;
+      transition: background .18s, box-shadow .18s;
     }
     #drawerTab:hover {
       background: rgba(255,255,255,.18);
@@ -481,7 +504,7 @@
     #drawerTab svg {
       width: 18px;
       height: 18px;
-      transition: transform .42s var(--ease-out);
+      transition: transform .32s var(--ease-out);
     }
     body.drawer-closed #drawerTab svg {
       transform: rotate(180deg);
@@ -573,7 +596,8 @@
       position: relative;
       overflow: hidden;
       cursor: pointer;
-      transition: transform .28s var(--ease-out), opacity .22s ease, box-shadow .28s ease;
+      contain: layout paint;
+      transition: transform .22s var(--ease-out), opacity .18s ease, box-shadow .22s ease;
     }
     .card .im {
       position: absolute;
@@ -584,7 +608,7 @@
       background-position: center top;
       background-size: auto 104%;
       background-repeat: no-repeat;
-      transition: transform .32s var(--ease-out);
+      transition: transform .24s var(--ease-out);
     }
     .card:hover {
       transform: translateY(-3px);
@@ -603,10 +627,10 @@
       transform: scale(.88);
     }
     .card.enter {
-      animation: cardEnter .34s var(--ease-out) both;
+      animation: cardEnter .24s var(--ease-out) both;
     }
     @keyframes cardEnter {
-      0% { opacity: 0; transform: translateY(10px) scale(.96); }
+      0% { opacity: 0; transform: translateY(8px) scale(.96); }
       100% { opacity: 1; transform: translateY(0) scale(1); }
     }
 
@@ -701,7 +725,7 @@
     .acc-bd {
       display: grid;
       grid-template-rows: 0fr;
-      transition: grid-template-rows .3s var(--ease-out);
+      transition: grid-template-rows .22s var(--ease-out);
     }
     .acc-row.open .acc-bd {
       grid-template-rows: 1fr;
@@ -1024,7 +1048,7 @@
       pointer-events: none;
       z-index: 50;
       will-change: left, top, width, height;
-      transition: left .6s var(--ease-out), top .6s var(--ease-out), width .6s var(--ease-out), height .6s var(--ease-out);
+      transition: left .46s var(--ease-out), top .46s var(--ease-out), width .46s var(--ease-out), height .46s var(--ease-out);
     }
 
     /* Toast */
@@ -1102,16 +1126,17 @@
       }
       #modelWrap {
         left: 20vw;
-        top: 2%;
+        top: auto;
         bottom: 2%;
+        width: min(80vw, 350px, calc((100dvh - 128px - env(safe-area-inset-bottom)) * 0.64));
+        aspect-ratio: 1360 / 2048;
         height: auto;
-        width: min(80vw, 350px);
         margin-left: 0;
         transform: translateX(-50%);
       }
       body.drawer-closed #modelWrap {
         left: 50%;
-        width: min(92vw, 400px);
+        width: min(92vw, 400px, calc((100dvh - 128px - env(safe-area-inset-bottom)) * 0.64));
         transform: translateX(-50%);
       }
       #modelWrap.full,
@@ -1125,10 +1150,10 @@
         transform: translateX(-50%);
       }
       #modelWrap.mid #modelInner {
-        transform: translateY(50%) scale(1.52) translate3d(var(--mx),0,0);
+        transform: translateY(50%) scale(1.52) translate3d(var(--mx, 0px),0,0);
       }
       #modelWrap.portrait #modelInner {
-        transform: translateY(132%) scale(2.3) translate3d(var(--mx),0,0);
+        transform: translateY(132%) scale(2.3) translate3d(var(--mx, 0px),0,0);
       }
       #shadow {
         width: 170px;
@@ -1303,9 +1328,9 @@
         <div id="modelInner">
           <div id="breath">
             <div id="figs"></div>
-            <div id="scan"></div>
-            <div id="hotspots"></div>
           </div>
+          <div id="scanTrack"><div id="scan"></div></div>
+          <div id="hotspots"></div>
         </div>
       </div>
     </div>
@@ -1543,15 +1568,40 @@
         { key: 'acc', title: 'اکسسوری', x: '56%', y: '14%' }
       ];
 
-      const IMGS = LOOKS.map((l) => {
-        const img = new Image();
-        img.decoding = 'async';
-        img.src = H(l.file, 1000);
-        const thumb = new Image();
-        thumb.decoding = 'async';
-        thumb.src = H(l.file, 360);
-        return img;
+      const IMGS = new Array(LOOKS.length);
+      const THUMBS = new Array(LOOKS.length);
+
+      function loadLookImg(i, highPriority) {
+        if (!IMGS[i]) {
+          const img = new Image();
+          img.decoding = 'async';
+          if (highPriority) img.fetchPriority = 'high';
+          img.src = H(LOOKS[i].file, 1000);
+          IMGS[i] = img;
+        } else if (highPriority && !IMGS[i].complete) {
+          IMGS[i].fetchPriority = 'high';
+        }
+        return IMGS[i];
+      }
+
+      // Prioritize look 0 full-res + all fast grid thumbnails first, then warm remaining full-res outfits without blocking first paint
+      loadLookImg(0, true);
+      LOOKS.forEach((l, i) => {
+        const t = new Image();
+        t.decoding = 'async';
+        t.src = H(l.file, 360);
+        THUMBS[i] = t;
       });
+      const warmRemaining = () => {
+        for (let i = 1; i < LOOKS.length; i++) {
+          loadLookImg(i, false);
+        }
+      };
+      if ('requestIdleCallback' in window) {
+        requestIdleCallback(warmRemaining, { timeout: 600 });
+      } else {
+        setTimeout(warmRemaining, 80);
+      }
 
       let S = { look: 0, framing: 'full' };
       let hist = [{ ...S }];
@@ -1571,8 +1621,9 @@
       const $ = (id) => document.getElementById(id);
       const bgEl = $('bg');
       const modelWrap = $('modelWrap');
+      const modelInner = $('modelInner');
       const figsEl = $('figs');
-      const scanEl = $('scan');
+      const scanTrackEl = $('scanTrack');
       const hotspotsEl = $('hotspots');
       const gridEl = $('grid');
       const accEl = $('acc');
@@ -1608,20 +1659,21 @@
       $('drawerTab').addEventListener('click', () => setDrawer(!drawerOpen));
       menuToggleBtn.addEventListener('click', () => setDrawer(!drawerOpen));
 
-      let px = 0, py = 0, rafParallax = 0;
-      window.addEventListener('pointermove', (e) => {
-        px = e.clientX / window.innerWidth - 0.5;
-        py = e.clientY / window.innerHeight - 0.5;
-        if (!rafParallax) {
-          rafParallax = requestAnimationFrame(() => {
-            const root = document.documentElement.style;
-            root.setProperty('--bx', (-px * 20).toFixed(1) + 'px');
-            root.setProperty('--by', (-py * 10).toFixed(1) + 'px');
-            root.setProperty('--mx', (px * 9).toFixed(1) + 'px');
-            rafParallax = 0;
-          });
-        }
-      }, { passive: true });
+      if (window.matchMedia('(pointer: fine)').matches) {
+        let px = 0, py = 0, rafParallax = 0;
+        window.addEventListener('pointermove', (e) => {
+          px = e.clientX / window.innerWidth - 0.5;
+          py = e.clientY / window.innerHeight - 0.5;
+          if (!rafParallax) {
+            rafParallax = requestAnimationFrame(() => {
+              bgEl.style.setProperty('--bx', (-px * 20).toFixed(1) + 'px');
+              bgEl.style.setProperty('--by', (-py * 10).toFixed(1) + 'px');
+              modelInner.style.setProperty('--mx', (px * 9).toFixed(1) + 'px');
+              rafParallax = 0;
+            });
+          }
+        }, { passive: true });
+      }
 
       function toast(msg) {
         toastMsg.textContent = msg;
@@ -1629,7 +1681,7 @@
         clearTimeout(toastTimer);
         toastTimer = setTimeout(() => {
           toastEl.classList.remove('show');
-        }, 1650);
+        }, 1450);
       }
 
       function setBadge(el, count) {
@@ -1642,12 +1694,6 @@
           void el.offsetWidth;
           el.classList.add('bump');
         }
-      }
-
-      function rescan() {
-        scanEl.classList.remove('go');
-        void scanEl.offsetWidth;
-        scanEl.classList.add('go');
       }
 
       function initLook(i) {
@@ -1664,17 +1710,35 @@
           c.classList.toggle('on', Number(c.dataset.idx) === i);
         });
         const tok = ++swapTok;
-        try {
-          await IMGS[i].decode();
-        } catch (_) {}
+        const img = loadLookImg(i, true);
+        if (!img.complete) {
+          try {
+            await img.decode();
+          } catch (_) {}
+        } else if (img.decode) {
+          try {
+            await img.decode();
+          } catch (_) {}
+        }
         if (tok !== swapTok) return;
 
+        // Keep only the single topmost outgoing look so zero stale layers or ghost edges remain
+        const existing = Array.from(figsEl.querySelectorAll('.fig'));
+        const prev = existing.pop() || null;
+        existing.forEach((el) => el.remove());
+
         const div = document.createElement('div');
-        div.className = 'fig in';
+        div.className = 'fig';
         div.style.backgroundImage = `url("${H(LOOKS[i].file, 1000)}")`;
         figsEl.appendChild(div);
 
-        rescan();
+        // Reset scan & flush layout once so outgoing clip-out, incoming clip-in, and scan line start in lockstep
+        scanTrackEl.classList.remove('go');
+        void figsEl.offsetWidth;
+
+        if (prev) prev.className = 'fig out';
+        div.className = 'fig in';
+        scanTrackEl.classList.add('go');
 
         div.addEventListener('animationend', (e) => {
           if (e.animationName !== 'wipe') return;
@@ -1825,6 +1889,7 @@
               </svg>
             </div>
           `;
+          card.addEventListener('pointerenter', () => loadLookImg(i, true), { passive: true });
           card.addEventListener('click', () => pickLook(i));
           card.addEventListener('dblclick', (e) => {
             e.stopPropagation();
@@ -1863,11 +1928,11 @@
           nonMatching.forEach((c) => {
             c.style.display = 'none';
           });
-        }, 220);
+        }, 180);
 
         matching.forEach((c, idx) => {
           void c.offsetWidth;
-          c.style.animationDelay = (idx * 26) + 'ms';
+          c.style.animationDelay = (idx * 20) + 'ms';
           c.classList.add('enter');
           c.addEventListener('animationend', () => {
             c.classList.remove('enter');
@@ -2119,7 +2184,7 @@
           savedLooks.push(savedLook);
           renderLibrary(true);
           toast('در لیست علاقه‌مندی ذخیره شد');
-        }, 620);
+        }, 480);
       });
 
       // Bottom Controls
